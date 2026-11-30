@@ -79,15 +79,6 @@ h1{font-size:clamp(29px,5.3vw,70px);line-height:1.04;color:#ffde7f;text-shadow:0
 .gold-lua{width:clamp(38px,6vw,68px);height:clamp(38px,6vw,68px);flex:none;filter:drop-shadow(0 0 12px #ffd771)}
 .gold-lua svg{width:100%;height:100%;animation:goldFlap 3s ease-in-out infinite alternate}
 @keyframes goldFlap{from{transform:rotate(-7deg) scale(.94)}to{transform:rotate(7deg) scale(1.04)}}
-#movieCutaway{position:absolute;inset:0;z-index:3;opacity:0;pointer-events:none;background:#171533;transition:opacity .4s ease;overflow:hidden}
-#movieCutaway.visible{opacity:1}
-#movieCutaway .cutScene{width:100%;height:100%;object-fit:cover;animation:slowZoom 13s ease-in-out infinite alternate;filter:saturate(1.12) brightness(.96)}
-#movieCutaway::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0a0a20bb,transparent 48%,#0a0a20a0)}
-#cutawayStars{position:absolute;inset:0;z-index:1;pointer-events:none}
-#cutawayStars span{position:absolute;color:#ffecb8;font-size:clamp(12px,2vw,28px);animation:cutSpark 2.5s ease-in-out infinite alternate;text-shadow:0 0 15px #ffe2a1}
-@keyframes cutSpark{from{opacity:.22;transform:translateY(8px)}to{opacity:1;transform:translateY(-8px)}}
-@keyframes slowZoom{from{transform:scale(1.02) translateX(-1%)}to{transform:scale(1.18) translateX(1%)}}
-#challenge .butterfly{display:none}
 #lunaSpeech{background:#10112eda;border-radius:20px;border:1px solid #ffe39a80;padding:10px 16px;display:flex;align-items:center;justify-content:center;gap:15px;max-width:760px;width:min(94%,760px);font-size:clamp(15px,1.7vw,21px);line-height:1.4;color:#fff4d9}
 #lunaWords{max-width:630px;text-align:left}
 #choices.magic-board.quiz{height:auto!important;min-height:220px!important;display:flex!important;flex-direction:column;justify-content:center;align-items:center;padding:clamp(15px,3vw,32px)!important;gap:14px}
@@ -117,7 +108,7 @@ h1{font-size:clamp(29px,5.3vw,70px);line-height:1.04;color:#ffde7f;text-shadow:0
 #choices.magic-board.quiz .quizAnswer:disabled.correct{opacity:1}
 </style></head><body><main id="app"><section id="theater" aria-label="El Reino de los Deseos de Daniela">
 <video id="film" src="pelicula.mp4" preload="metadata" playsinline webkit-playsinline></video>
-<div id="stars" aria-hidden="true"></div><div id="movieCutaway" aria-hidden="true"><img id="cutScene" class="cutScene" src="lua-dorada-1.jpg" alt=""><div id="cutawayStars"></div></div><div id="magicFinale" aria-hidden="true"><div class="gift">🎁✨</div><div class="shower" id="giftShower"></div></div><header id="hud"><span class="subtitle"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="Lúa, la mariposa dorada" role="img"><defs><linearGradient id="wingGold" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#fff5b7"/><stop offset=".48" stop-color="#ffd657"/><stop offset="1" stop-color="#e8992e"/></linearGradient></defs><path d="M48 47 C17 2 -3 19 17 53 C-3 77 27 92 49 56" fill="url(#wingGold)" stroke="#fff0b1" stroke-width="2"/><path d="M52 47 C83 2 103 19 83 53 C103 77 73 92 51 56" fill="url(#wingGold)" stroke="#fff0b1" stroke-width="2"/><path d="M49 30 C51 25 49 17 44 13 M51 30 C49 25 51 17 56 13" fill="none" stroke="#ffe48a" stroke-width="2"/><path d="M50 29 Q47 55 50 73 Q53 55 50 29" fill="#69442a"/><circle cx="50" cy="30" r="4" fill="#6a4b29"/></svg> El Reino de los Deseos</span><span id="counter">✦ 0 / 6</span></header>
+<div id="stars" aria-hidden="true"></div><div id="magicFinale" aria-hidden="true"><div class="gift">🎁✨</div><div class="shower" id="giftShower"></div></div><header id="hud"><span class="subtitle"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="Lúa, la mariposa dorada" role="img"><defs><linearGradient id="wingGold" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#fff5b7"/><stop offset=".48" stop-color="#ffd657"/><stop offset="1" stop-color="#e8992e"/></linearGradient></defs><path d="M48 47 C17 2 -3 19 17 53 C-3 77 27 92 49 56" fill="url(#wingGold)" stroke="#fff0b1" stroke-width="2"/><path d="M52 47 C83 2 103 19 83 53 C103 77 73 92 51 56" fill="url(#wingGold)" stroke="#fff0b1" stroke-width="2"/><path d="M49 30 C51 25 49 17 44 13 M51 30 C49 25 51 17 56 13" fill="none" stroke="#ffe48a" stroke-width="2"/><path d="M50 29 Q47 55 50 73 Q53 55 50 29" fill="#69442a"/><circle cx="50" cy="30" r="4" fill="#6a4b29"/></svg> El Reino de los Deseos</span><span id="counter">✦ 0 / 6</span></header>
 <section class="panel" id="welcome"><div class="butterfly" aria-hidden="true"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="Lúa, la mariposa dorada" role="img"><defs><linearGradient id="wingGold" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#fff5b7"/><stop offset=".48" stop-color="#ffd657"/><stop offset="1" stop-color="#e8992e"/></linearGradient></defs><path d="M48 47 C17 2 -3 19 17 53 C-3 77 27 92 49 56" fill="url(#wingGold)" stroke="#fff0b1" stroke-width="2"/><path d="M52 47 C83 2 103 19 83 53 C103 77 73 92 51 56" fill="url(#wingGold)" stroke="#fff0b1" stroke-width="2"/><path d="M49 30 C51 25 49 17 44 13 M51 30 C49 25 51 17 56 13" fill="none" stroke="#ffe48a" stroke-width="2"/><path d="M50 29 Q47 55 50 73 Q53 55 50 29" fill="#69442a"/><circle cx="50" cy="30" r="4" fill="#6a4b29"/></svg></div><h1>El Reino de los Deseos</h1><p class="lead">Daniela, hoy comienza una aventura mágica. Lúa, la mariposa dorada, te acompañará a descubrir seis estrellas y una sorpresa de cumpleaños.</p><button class="primary" id="start">Entrar en el reino ✨</button><p id="error" role="alert"></p></section>
 <section class="panel" id="challenge" hidden><div class="butterfly" aria-hidden="true"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="Lúa, la mariposa dorada" role="img"><defs><linearGradient id="wingGold" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#fff5b7"/><stop offset=".48" stop-color="#ffd657"/><stop offset="1" stop-color="#e8992e"/></linearGradient></defs><path d="M48 47 C17 2 -3 19 17 53 C-3 77 27 92 49 56" fill="url(#wingGold)" stroke="#fff0b1" stroke-width="2"/><path d="M52 47 C83 2 103 19 83 53 C103 77 73 92 51 56" fill="url(#wingGold)" stroke="#fff0b1" stroke-width="2"/><path d="M49 30 C51 25 49 17 44 13 M51 30 C49 25 51 17 56 13" fill="none" stroke="#ffe48a" stroke-width="2"/><path d="M50 29 Q47 55 50 73 Q53 55 50 29" fill="#69442a"/><circle cx="50" cy="30" r="4" fill="#6a4b29"/></svg></div><div id="lunaSpeech"><span class="gold-lua" aria-hidden="true"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="Lúa, la mariposa dorada" role="img"><defs><linearGradient id="wingGold" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#fff5b7"/><stop offset=".48" stop-color="#ffd657"/><stop offset="1" stop-color="#e8992e"/></linearGradient></defs><path d="M48 47 C17 2 -3 19 17 53 C-3 77 27 92 49 56" fill="url(#wingGold)" stroke="#fff0b1" stroke-width="2"/><path d="M52 47 C83 2 103 19 83 53 C103 77 73 92 51 56" fill="url(#wingGold)" stroke="#fff0b1" stroke-width="2"/><path d="M49 30 C51 25 49 17 44 13 M51 30 C49 25 51 17 56 13" fill="none" stroke="#ffe48a" stroke-width="2"/><path d="M50 29 Q47 55 50 73 Q53 55 50 29" fill="#69442a"/><circle cx="50" cy="30" r="4" fill="#6a4b29"/></svg></span><span class="bubble" id="lunaWords">¡Hola, Daniela! Soy Lúa, vamos a jugar juntas.</span></div><h2 id="taskTitle"></h2><p class="lead" id="taskText"></p><div id="choices"></div><p id="msg" aria-live="polite"></p><button class="primary" id="continue" hidden>Seguir la aventura ✨</button></section>
 <section class="panel" id="finish" hidden><div class="butterfly"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="Lúa, la mariposa dorada" role="img"><defs><linearGradient id="wingGold" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#fff5b7"/><stop offset=".48" stop-color="#ffd657"/><stop offset="1" stop-color="#e8992e"/></linearGradient></defs><path d="M48 47 C17 2 -3 19 17 53 C-3 77 27 92 49 56" fill="url(#wingGold)" stroke="#fff0b1" stroke-width="2"/><path d="M52 47 C83 2 103 19 83 53 C103 77 73 92 51 56" fill="url(#wingGold)" stroke="#fff0b1" stroke-width="2"/><path d="M49 30 C51 25 49 17 44 13 M51 30 C49 25 51 17 56 13" fill="none" stroke="#ffe48a" stroke-width="2"/><path d="M50 29 Q47 55 50 73 Q53 55 50 29" fill="#69442a"/><circle cx="50" cy="30" r="4" fill="#6a4b29"/></svg></div><h1>¡Feliz cumpleaños, Daniela!</h1><div class="wish">✨ Un deseo por cumplir.<br>Una aventura elegida por ti. ✨</div><p class="lead">Seis estrellas, seis recuerdos mágicos y un reino que siempre será tuyo. ¡Felices 6 años!</p><button class="primary" id="again">Volver a vivir la aventura</button></section>
@@ -126,7 +117,7 @@ h1{font-size:clamp(29px,5.3vw,70px);line-height:1.04;color:#ffde7f;text-shadow:0
 (() => {
 'use strict';
 const $=id=>document.getElementById(id);
-const video=$('film'),board=$('choices'),next=$('continue'),msg=$('msg'),cut=$('movieCutaway'),cutImg=$('cutScene');
+const video=$('film'),board=$('choices'),next=$('continue'),msg=$('msg');
 let stage=0,active=false,won=0,solved=false,taskSession=0,timers=[],demoFinished=false,sequencePos=0;
 const cueTimes=[89.35,122.8,153.8,192.2,222.1,250.2];
 const titles=['El bosque de las luciérnagas','El lago de la memoria','El puente de cristal','El jardín de las cuentas','La torre de las estrellas','El palacio de los deseos'];
@@ -157,30 +148,11 @@ const luaGood=[
 // For shots where Daniela's face is visible as the butterfly narrates, we replace the
 // visuals with stills from the ORIGINAL film, and keep the film audio playing untouched.
 // These intervals are visual editorial approximations, not AI lip retouching.
-const cutaways=[
-  [13,30,0],[65,82,1],[105,118,0],[158,174,1],[178,190,1],
-  [201,218,0],[222,239,2],[290,310,2],[318,329,2]
-];
-const stills=['lua-dorada-1.jpg','lua-dorada-2.jpg','lua-dorada-3.jpg'];
-let currentlyShown=-1;
-let loadedStills=new Set();
-stills.forEach((url,i)=>{const image=new Image();image.onload=()=>loadedStills.add(i);image.src=url;});
-const starContainer=$('cutawayStars');
-for(let i=0;i<22;i++){const el=document.createElement('span');el.textContent=i%3===0?'✨':'✦';el.style.left=(5+(i*37)%90)+'%';el.style.top=(5+(i*21)%90)+'%';el.style.animationDelay=((i%8)*.23)+'s';starContainer.appendChild(el);}
 function show(which){['welcome','challenge','finish'].forEach(id=>$(id).hidden=id!==which);}
 function speak(t){msg.textContent=t;}
 function lua(t){$('lunaWords').textContent=t;}
 function later(cb,ms){const id=setTimeout(cb,ms);timers.push(id);return id;}
 function clearTimers(){timers.forEach(clearTimeout);timers=[];}
-function setCutaway(t){
- const selected=cutaways.find(([start,end])=>t>=start&&t<end);
- const idx=selected?selected[2]:-1;
- if(selected&&loadedStills.has(idx)){
-  if(idx!==currentlyShown){currentlyShown=idx;cutImg.src=stills[idx];}
-  cut.classList.add('visible');
- }else{currentlyShown=-1;cut.classList.remove('visible');}
- video.style.transform=''; video.style.transformOrigin='center'; video.style.filter='';
-}
 function createButton(symbol,fn,label){const b=document.createElement('button');b.className='quizAnswer';b.type='button';b.textContent=symbol;b.setAttribute('aria-label',label||symbol);b.addEventListener('click',fn);return b;}
 function div(cls,txt=''){const e=document.createElement('div');e.className=cls;e.textContent=txt;return e;}
 function lay(heading){board.className='magic-board quiz '+(['forest','lake','bridge','garden','tower','chest'][stage]);board.replaceChildren();if(heading)board.appendChild(div('quizPrompt',heading));}
@@ -219,7 +191,7 @@ function orderGame(){
  const help=createButton('?',()=>{lua('Busca primero el uno. Después vendrán el dos, el tres, el cuatro y el cinco.');},'Pista');help.className='hintButton';help.textContent='💡 Pista';board.appendChild(help);
 }
 function challenge(){
- if(active||stage>=6)return;active=true;solved=false;taskSession++;demoFinished=false;sequencePos=0;clearTimers();video.pause();setCutaway(-1);
+ if(active||stage>=6)return;active=true;solved=false;taskSession++;demoFinished=false;sequencePos=0;clearTimers();video.pause();
  show('challenge');$('taskTitle').textContent=titles[stage];$('taskText').textContent=hints[stage];lua(luaHello[stage]);speak('');next.hidden=true;
  if(stage===0){lay('¿Dónde está la estrella amarilla?');choices(['🌙','⭐','🍄','🌿'],1);}
  if(stage===1)memoryGame();
@@ -235,10 +207,10 @@ next.addEventListener('click',async()=>{
 });
 video.addEventListener('timeupdate',()=>{
  if(!active&&stage<6&&video.currentTime>=cueTimes[stage])challenge();
- if(!active)setCutaway(video.currentTime);
+ 
 });
 video.addEventListener('ended',()=>{
- active=false;show('finish');$('hud').hidden=true;setCutaway(-1);
+ active=false;show('finish');$('hud').hidden=true;
 });
 video.addEventListener('error',()=>{
  $('error').textContent='No se ha podido cargar la película. Comprueba que pelicula.mp4 se encuentra junto a index.html.';
@@ -248,7 +220,7 @@ $('start').addEventListener('click',async()=>{
  try{await video.play();show('none');}catch(e){$('error').textContent='Toca otra vez para comenzar la película.';}
 });
 $('again').addEventListener('click',()=>{
- clearTimers();stage=0;won=0;solved=false;active=false;taskSession++;video.pause();video.currentTime=0;$('counter').textContent='✦ 0 / 6';$('hud').hidden=false;show('welcome');setCutaway(-1);
+ clearTimers();stage=0;won=0;solved=false;active=false;taskSession++;video.pause();video.currentTime=0;$('counter').textContent='✦ 0 / 6';$('hud').hidden=false;show('welcome');
 });
 const stars=$('stars');
 for(let i=0;i<34;i++){const p=document.createElement('span');p.className='particle';p.textContent='✧';p.style.left=(Math.random()*100)+'%';p.style.top=(Math.random()*100)+'%';p.style.animationDelay=(Math.random()*7)+'s';p.style.fontSize=(10+Math.random()*17)+'px';stars.appendChild(p);}
