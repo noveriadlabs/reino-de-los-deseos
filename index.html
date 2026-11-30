@@ -14,6 +14,36 @@ h1{font-size:clamp(29px,5.3vw,70px);line-height:1.04;color:#ffde7f;text-shadow:0
 #loading{position:absolute;left:15px;bottom:10px;z-index:9;font-size:12px;color:#fff9;pointer-events:none}#error{color:#ffafaf;max-width:600px;font-size:14px}
 @media(max-width:650px){#app{padding:0}#theater{border-radius:0;max-height:none;aspect-ratio:9/16;min-height:100svh}video{object-fit:contain}#hud{top:18px}#choices{max-height:38%}.panel{padding:19px}#challenge h2{font-size:28px}.choice{min-width:65px;min-height:65px}.lead{font-size:16px}}
 @media(prefers-reduced-motion:reduce){video,.butterfly,.particle{animation:none;transition:none}}
+
+/* Seis pequeños juegos: objetos grandes, sin errores ni contrarreloj */
+#challenge{background:radial-gradient(ellipse at 50% 35%,#42306dbd,#0d1027f3 80%);justify-content:space-evenly}
+#challenge .butterfly{font-size:clamp(34px,5vw,60px);animation:float 3s ease-in-out infinite alternate}
+#challenge h2{font-size:clamp(24px,3vw,41px);text-shadow:0 0 30px #f6d27259}
+#challenge .lead{font-size:clamp(15px,1.7vw,22px);max-width:660px}
+#choices.magic-board{width:min(96%,800px);height:clamp(230px,36vh,380px);min-height:220px;max-height:none;padding:0;overflow:hidden;display:block;position:relative;border:1px solid #fff4aa45;border-radius:26px;background:radial-gradient(circle at 50% 60%,#77629e88,#16254cd9 65%,#12132f);box-shadow:inset 0 0 45px #f1dd9170,0 0 30px #f6d96724;touch-action:manipulation}
+#choices.magic-board.forest{background:radial-gradient(ellipse at 50% 100%,#2d674b,#101f3d 67%,#101333)}
+#choices.magic-board.lake{background:radial-gradient(ellipse at 50% 110%,#56b6c5,#245279 50%,#142446 90%)}
+#choices.magic-board.bridge{background:radial-gradient(ellipse at 50% 105%,#c6a5de,#304f8c 60%,#22183b)}
+#choices.magic-board.garden{background:radial-gradient(ellipse at 50% 105%,#5c9956,#28496c 66%,#282348)}
+#choices.magic-board.tower{background:radial-gradient(ellipse at 50% 80%,#6a4b96,#101c42 65%,#0d0d2d)}
+#choices.magic-board.chest{background:radial-gradient(ellipse at 50% 100%,#82549b,#302554 65%,#101029)}
+.magic-item{position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%);width:clamp(58px,9.3vw,96px);height:clamp(58px,9.3vw,96px);border:0;border-radius:50%;font-size:clamp(32px,5vw,58px);color:white;background:#ffffff1a;filter:drop-shadow(0 0 11px #ffe87a);transition:opacity .35s,scale .3s,background .3s;touch-action:manipulation}
+.magic-item:hover{background:#ffffff35}.magic-item:active{scale:1.15}.magic-item.touched{background:#f7e5a74f;scale:1.13}
+.magic-item.glow{animation:twinkle 1.8s ease-in-out infinite alternate;box-shadow:0 0 35px #ffe98a6b;border:1px solid #fff2c796}
+.magic-item.bloomed{background:#f6ce685c;animation:none}
+.magic-item.hidden-item{opacity:0;pointer-events:none;scale:.3}
+.magic-item.footstep{width:clamp(65px,11vw,107px);height:clamp(53px,8vw,78px);background:#ffffff40;border-radius:45%;border:2px solid #ffffff8c}
+.magic-item.footstep.active-step{background:#f8de8bc9;box-shadow:0 0 30px #ffe18b;animation:twinkle 1.4s infinite alternate}
+.magic-item.constellation{background:none;border:0;font-size:clamp(30px,4.8vw,56px);filter:drop-shadow(0 0 14px #f4d68e)}
+.magic-item.seal{width:clamp(68px,11vw,108px);height:clamp(68px,11vw,108px);border:2px solid #f9dc94}
+.magic-decor{position:absolute;pointer-events:none;filter:drop-shadow(0 0 14px #ffe59290);font-size:clamp(26px,4.4vw,54px);transform:translate(-50%,-50%)}
+.magic-big{font-size:clamp(75px,16vw,155px)}.magic-status{position:absolute;bottom:10px;left:0;right:0;font-weight:850;text-shadow:0 2px 8px #08071b;letter-spacing:.05em;pointer-events:none}
+@keyframes twinkle{from{filter:drop-shadow(0 0 8px #dabb6e);scale:.94}to{filter:drop-shadow(0 0 25px #ffefa4);scale:1.1}}
+@keyframes popmagic{from{opacity:0;transform:translate(-50%,-50%) scale(.3)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.popmagic{animation:popmagic .45s both}
+#msg{margin:0;min-height:25px}
+#continue{margin-top:2px}
+@media(max-width:650px){#choices.magic-board{height:36vh;min-height:220px}#challenge{justify-content:center;gap:12px}#challenge .butterfly{font-size:35px}#challenge h2{font-size:25px}#challenge .lead{font-size:15px}#challenge .primary{padding:12px 23px;font-size:16px}}
 </style></head><body><main id="app"><section id="theater" aria-label="El Reino de los Deseos de Daniela">
 <video id="film" src="pelicula.mp4" preload="metadata" playsinline webkit-playsinline></video>
 <div id="stars" aria-hidden="true"></div><header id="hud"><span class="subtitle">🦋 El Reino de los Deseos</span><span id="counter">✦ 0 / 6</span></header>
@@ -24,28 +54,80 @@ h1{font-size:clamp(29px,5.3vw,70px);line-height:1.04;color:#ffde7f;text-shadow:0
 <script>
 (function(){
 'use strict';
-const $=id=>document.getElementById(id),film=$('film'),stars=$('stars'),choices=$('choices'),msg=$('msg'),next=$('continue');
+const $=id=>document.getElementById(id);
+const film=$('film'),stars=$('stars'),board=$('choices'),message=$('msg'),next=$('continue');
 const cues=[89.35,122.8,153.8,192.2,222.1,250.2];
-const titles=['El Bosque de las Estrellas','El Lago de los Recuerdos','El Puente de Cristal','El Jardín de las Mariposas','La Torre de la Luna','El Cofre de los Deseos'];
-const descriptions=['Lúa necesita encontrar la estrella dorada. ¡Tócala!','Recuerda las flores mágicas y descubre cuál venía después del girasol.','El puente solo se ilumina cuando eliges la luna.','Entre todas las flores, encuentra la amarilla favorita de Lúa.','Enciende las cinco estrellas de la constelación, en orden.','Toca todos los cristales para abrir el cofre secreto.'];
-let stage=0,active=false,solved=false,correct=0,sequence=0;const reframes=[[79,84,'15% 43%'],[118,123,'85% 43%'],[169,174,'13% 43%'],[178,182,'85% 43%'],[239,244,'90% 50%'],[319,323,'90% 43%']];
+const titles=['El Bosque de las Luciérnagas','El Lago que Florece','El Puente Encantado','El Jardín del Sol','La Constelación de Daniela','El Cofre de los Deseos'];
+const instructions=[
+'¡Soy Lúa! Atrapa conmigo las cuatro luces doradas. ¡Se esconden entre los árboles!',
+'¡Mira qué lago! Despierta los tres nenúfares tocándolos para que florezcan.',
+'¡El puente está dormido! Toca las piedras luminosas para cruzar hasta el castillo.',
+'¡Me encantan las flores amarillas! Ayúdame a despertar los cinco pétalos mágicos.',
+'¡Estas estrellas llevan tu nombre! Tócalas para dibujar una constelación brillante.',
+'¡Has llegado al tesoro! Toca los tres sellos mágicos para abrir el cofre.'
+];
+const moods=['forest','lake','bridge','garden','tower','chest'];
+let stage=0,active=false,solved=false,won=0,progress=0,seen=new Set();
+const reframes=[[79,84,'15% 43%'],[118,123,'85% 43%'],[169,174,'13% 43%'],[178,182,'85% 43%'],[239,244,'90% 50%'],[319,323,'90% 43%']];
+const places=(a)=>a.map(p=>[p[0],p[1]]);
 function show(id){['welcome','challenge','finish'].forEach(x=>$(x).hidden=(x!==id));}
-function promptText(t){msg.textContent=t;}
-function button(symbol,func,aria){const b=document.createElement('button');b.className='choice';b.textContent=symbol;b.setAttribute('aria-label',aria||symbol);b.onclick=()=>func(b);choices.appendChild(b);return b;}
-function done(b){if(solved)return;solved=true;correct++;b.classList.add('done');promptText('¡Lo has conseguido, Daniela! Una estrella brilla para ti ✨');next.hidden=false;$('counter').textContent='✦ '+correct+' / 6';}
-function nope(b){b.classList.add('wrong');promptText('Prueba otra vez, Daniela. ¡La magia te acompaña!');setTimeout(()=>b.classList.remove('wrong'),320);}
-function beginTask(){if(active||stage>=6)return;active=true;solved=false;sequence=0;film.pause();film.style.transform='';film.style.filter='';show('challenge');$('taskTitle').textContent=titles[stage];$('taskText').textContent=descriptions[stage];choices.innerHTML='';next.hidden=true;promptText('');if(stage===0){const arr=['✨','🌙','⭐','💫','🌟','✨','💫','⭐','✨'];arr.forEach((v,i)=>button(v,b=>i===4?done(b):nope(b),'Objeto mágico '+(i+1)));}
-if(stage===1){const pattern=document.createElement('p');pattern.style.fontSize='clamp(24px,4vw,46px)';pattern.textContent='🌷 → 🌻 → ❓';choices.appendChild(pattern);const line=document.createElement('div');line.style.width='100%';choices.appendChild(line);['🌺','🌼','🌹'].forEach((v,i)=>button(v,b=>i===1?done(b):nope(b)));}
-if(stage===2){['⭐','☀️','🌙','💎'].forEach((v,i)=>button(v,b=>i===2?done(b):nope(b)));}
-if(stage===3){['🌸','🌹','🌻','🪻','🌷'].forEach((v,i)=>button(v,b=>i===2?done(b):nope(b)));}
-if(stage===4){for(let i=1;i<=5;i++)button('✦ '+i,b=>{if(i===sequence+1){b.disabled=true;b.classList.add('done');sequence++;promptText('¡Brilla la estrella '+i+'!');if(sequence===5)done(b);}else nope(b);},'Estrella '+i);}
-if(stage===5){for(let i=0;i<5;i++)button(['💎','🔮','💎','🔮','💎'][i],b=>{if(b.disabled)return;b.disabled=true;b.classList.add('done');sequence++;promptText('¡Cristal '+sequence+' de 5 iluminado!');if(sequence===5)done(b);},'Cristal '+(i+1));}}
-next.onclick=()=>{if(!solved)return;stage++;active=false;show('none');film.play().catch(()=>{show('challenge');promptText('Toca aquí para continuar el vídeo.');next.hidden=false;});};
-film.ontimeupdate=()=>{if(!active&&stage<6&&film.currentTime>=cues[stage])beginTask();if(!active){const r=reframes.find(q=>film.currentTime>=q[0]&&film.currentTime<q[1]);film.style.transform=r?'scale(1.55)':'';film.style.transformOrigin=r?r[2]:'center';film.style.filter=r?'brightness(1.08)':'';}};
+function speak(s){message.textContent=s;}
+function decorate(icon,x,y,cls=''){const el=document.createElement('span');el.className='magic-decor '+cls;el.textContent=icon;el.style.left=x+'%';el.style.top=y+'%';board.appendChild(el);return el;}
+function item(icon,x,y,cls,fun,label){const b=document.createElement('button');b.type='button';b.className='magic-item '+(cls||'');b.style.left=x+'%';b.style.top=y+'%';b.textContent=icon;b.setAttribute('aria-label',label||icon);b.addEventListener('click',()=>{if(!solved)fun(b);});board.appendChild(b);return b;}
+function status(s){const e=document.createElement('span');e.className='magic-status';e.textContent=s;board.appendChild(e);}
+function sparkle(x,y){const a=decorate('✨',x,y,'popmagic');setTimeout(()=>a.remove(),850);}
+function collect(b){if(seen.has(b))return;seen.add(b);progress++;b.classList.add('touched');b.disabled=true;sparkle(parseFloat(b.style.left),parseFloat(b.style.top));}
+function complete(){if(solved)return;solved=true;won++;$('counter').textContent='✦ '+won+' / 6';next.hidden=false;speak(['¡Las luces han encontrado su camino!','¡Qué flores tan preciosas!','¡Has encendido todo el puente!','¡Has llenado el jardín de luz!','¡Las estrellas brillan por ti!','¡El cofre se ha abierto!'][stage]+' ✨');for(let i=0;i<8;i++){const x=12+i*10,y=14+(i%3)*22;setTimeout(()=>sparkle(x,y),i*90);}}
+function flow(total){speak('¡Ya llevamos '+progress+' de '+total+'! ✨');if(progress===total)complete();}
+function startTask(){if(active||stage>=6)return;active=true;solved=false;progress=0;seen=new Set();film.pause();film.style.transform='';film.style.filter='';show('challenge');$('taskTitle').textContent=titles[stage];$('taskText').textContent=instructions[stage];board.innerHTML='';board.className='magic-board '+moods[stage];next.hidden=true;speak('');
+if(stage===0){
+ decorate('🌲',8,83);decorate('🌲',92,82);decorate('🌿',48,93);
+ const coords=[[18,30],[75,25],[52,55],[30,76]];
+ coords.forEach(([x,y],i)=>item('✨',x,y,'glow',b=>{collect(b);b.classList.add('hidden-item');flow(4);},'Atrapar luciérnaga '+(i+1)));
+ status('Encuentra las 4 luces ✨');
+}
+if(stage===1){
+ decorate('🌊',50,88);
+ [[22,48],[52,40],[78,62]].forEach(([x,y],i)=>item('🪷',x,y,'glow',b=>{if(seen.has(b))return;collect(b);b.textContent=['🌸','🌼','🌺'][i];b.classList.add('bloomed');flow(3);},'Despertar flor '+(i+1)));
+ status('¡Haz florecer el lago!');
+}
+if(stage===2){
+ decorate('🏰',86,18);
+ const pos=[[15,80],[34,65],[53,49],[71,35]];
+ pos.forEach(([x,y],i)=>item('💎',x,y,'footstep '+(i===0?'active-step':''),b=>{if(seen.has(b))return;collect(b);b.textContent='✨';b.classList.add('active-step');flow(4);},'Iluminar piedra '+(i+1)));
+ status('¡Cada piedra es un paso de magia!');
+}
+if(stage===3){
+ decorate('🌻',50,49,'magic-big');
+ [[25,25],[78,29],[24,74],[75,77],[50,15]].forEach(([x,y],i)=>item('🌟',x,y,'glow',b=>{if(seen.has(b))return;collect(b);b.textContent='🌼';b.classList.add('bloomed');flow(5);},'Despertar pétalo '+(i+1)));
+ status('¡Todo el jardín se vuelve amarillo!');
+}
+if(stage===4){
+ const coords=[[19,65],[35,23],[53,55],[72,22],[85,72]];
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 100 100');svg.setAttribute('preserveAspectRatio','none');svg.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;';board.appendChild(svg);
+ let previous=null;
+ coords.forEach(([x,y],i)=>item('✦',x,y,'constellation glow',b=>{
+ if(seen.has(b))return;
+ collect(b);b.textContent='⭐';b.classList.add('bloomed');
+ if(previous){const line=document.createElementNS('http://www.w3.org/2000/svg','line');line.setAttribute('x1',previous[0]);line.setAttribute('y1',previous[1]);line.setAttribute('x2',x);line.setAttribute('y2',y);line.setAttribute('stroke','#ffe998');line.setAttribute('stroke-width','1');line.setAttribute('stroke-linecap','round');svg.appendChild(line);}
+ previous=[x,y];flow(5);
+ },'Encender estrella '+(i+1)));
+ status('Tu propia constelación ✨');
+}
+if(stage===5){
+ const treasure=decorate('🎁',50,55,'magic-big');
+ [[22,32],[76,30],[50,80]].forEach(([x,y],i)=>item('🔒',x,y,'seal glow',b=>{if(seen.has(b))return;collect(b);b.textContent='🔓';flow(3);if(progress===3){treasure.textContent='🎁✨';}},'Abrir sello '+(i+1)));
+ status('¡Solo faltan tres sellos!');
+}
+}
+next.onclick=async()=>{if(!solved)return;stage++;active=false;show('none');try{await film.play();}catch(e){active=true;show('challenge');speak('Toca «Seguir la aventura» para continuar.');next.hidden=false;}};
+film.ontimeupdate=()=>{
+ if(!active&&stage<6&&film.currentTime>=cues[stage])startTask();
+ if(!active){const r=reframes.find(q=>film.currentTime>=q[0]&&film.currentTime<q[1]);film.style.transform=r?'scale(1.55)':'';film.style.transformOrigin=r?r[2]:'center';film.style.filter=r?'brightness(1.08)':'';}
+};
 film.onended=()=>{active=false;show('finish');$('hud').hidden=true;};
 film.onerror=()=>{$('error').textContent='No se ha podido cargar la película. Comprueba que pelicula.mp4 está publicado junto al juego.';};
-$('start').onclick=async()=>{try{$('error').textContent='';await film.play();show('none');}catch(e){$('error').textContent='El navegador no ha podido iniciar el vídeo. Vuelve a tocar el botón.';}};
-$('again').onclick=()=>{stage=0;active=false;solved=false;correct=0;film.currentTime=0;$('counter').textContent='✦ 0 / 6';$('hud').hidden=false;show('welcome');};
+$('start').onclick=async()=>{try{$('error').textContent='';await film.play();show('none');}catch(e){$('error').textContent='No se ha podido iniciar el vídeo. Vuelve a pulsar para intentarlo.';}};
+$('again').onclick=()=>{stage=0;active=false;solved=false;won=0;progress=0;film.currentTime=0;$('counter').textContent='✦ 0 / 6';$('hud').hidden=false;show('welcome');};
 for(let i=0;i<34;i++){const p=document.createElement('span');p.className='particle';p.textContent='✧';p.style.left=(Math.random()*100)+'%';p.style.top=(Math.random()*100)+'%';p.style.animationDelay=(Math.random()*7)+'s';p.style.fontSize=(10+Math.random()*17)+'px';stars.appendChild(p);}
-})();
-</script></body></html>
+})();</script></body></html>
