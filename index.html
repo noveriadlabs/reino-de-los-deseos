@@ -202,8 +202,10 @@ function challenge(){
 }
 next.addEventListener('click',async()=>{
  if(!solved)return;
- try{await video.play();stage++;active=false;show('none');}
- catch(e){speak('Pulsa otra vez para continuar la película.');}
+ const completedStage=stage;
+ stage=Math.min(stage+1,6);
+ try{await video.play();active=false;show('none');}
+ catch(e){stage=completedStage;active=true;speak('No se ha iniciado el vídeo. Toca otra vez para continuar.');}
 });
 video.addEventListener('timeupdate',()=>{
  if(!active&&stage<6&&video.currentTime>=cueTimes[stage])challenge();
@@ -212,9 +214,23 @@ video.addEventListener('timeupdate',()=>{
 video.addEventListener('ended',()=>{
  active=false;show('finish');$('hud').hidden=true;
 });
+// Selecciona formatos segun los codecs reales del navegador.
+const mp4Supported=!!video.canPlayType('video/mp4; codecs="avc1.42E01E, mp4a.40.2"');
+const webmSupported=!!video.canPlayType('video/webm; codecs="vp9, opus"');
+if(!mp4Supported && webmSupported){video.src='pelicula.webm';video.load();}
 video.addEventListener('error',()=>{
- $('error').textContent='No se ha podido cargar la película. Comprueba que pelicula.mp4 se encuentra junto a index.html.';
+ const src=video.currentSrc||video.getAttribute('src')||'';
+ if(src.includes('pelicula.mp4') && webmSupported){
+  video.src='pelicula.webm';video.load();
+  $('error').textContent='Estamos cargando una version de video compatible con tu dispositivo. Vuelve a pulsar Entrar en el reino.';
+ }else if(src.includes('pelicula.webm') && mp4Supported){
+  video.src='pelicula.mp4';video.load();
+  $('error').textContent='Estamos probando el formato alternativo. Vuelve a pulsar Entrar en el reino.';
+ }else{
+  $('error').textContent='El navegador no consigue reproducir la pelicula. Prueba a abrir el enlace en Safari o Chrome.';
+ }
 });
+video.addEventListener('loadedmetadata',()=>{$('error').textContent='';});
 $('start').addEventListener('click',async()=>{
  $('error').textContent='';
  try{await video.play();show('none');}catch(e){$('error').textContent='Toca otra vez para comenzar la película.';}
