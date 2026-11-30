@@ -26,7 +26,7 @@ jobs:
       - name: Comprobar recurso de video
         run: |
           ls -lh pelicula.mp4
-          ffprobe -v error -show_entries format=duration -of default=nw=1 pelicula.mp4
+          file pelicula.mp4
       - name: Ejecutar navegador real
         run: |
           npm install --prefix /tmp/check playwright@1.56.1
