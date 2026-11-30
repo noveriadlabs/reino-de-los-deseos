@@ -1,0 +1,55 @@
+name: Diagnosticar juego en navegador
+on:
+  push:
+    paths:
+      - ".github/workflows/check-game.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Comprobar sintaxis JS
+        run: |
+          python3 - <<'PY'
+          import re
+          s=open('index.html').read()
+          m=re.search(r'<script>(.*?)</script>',s,re.S)
+          assert m, 'No JS script'
+          open('/tmp/game.js','w').write(m.group(1))
+          print('Video:',bool(re.search(r'<video[^>]*src="pelicula.mp4"',s)))
+          print('JS length',len(m.group(1)))
+          PY
+          node --check /tmp/game.js
+      - name: Comprobar recurso de video
+        run: |
+          ls -lh pelicula.mp4
+          ffprobe -v error -show_entries format=duration -of default=nw=1 pelicula.mp4
+      - name: Ejecutar navegador real
+        run: |
+          npm install --prefix /tmp/check playwright@1.56.1
+          npx --yes playwright@1.56.1 install chromium --with-deps
+          cat >/tmp/check/browser.cjs <<'NODE'
+          const { chromium }=require('playwright');
+          (async()=>{
+           const browser=await chromium.launch({headless:true});
+           const page=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+           page.on('pageerror',e=>console.log('PAGE ERROR:',e.message));
+           const response=await page.goto('https://reino-de-los-deseos-juego.vercel.app/',{waitUntil:'domcontentloaded',timeout:30000});
+           console.log('HTTP',response.status());
+           console.log('Title',await page.title());
+           console.log('Start visible',await page.locator('#start').isVisible());
+           console.log('JS buttons',await page.locator('#start').count());
+           console.log('Video src',await page.locator('#film').getAttribute('src'));
+           console.log('Video error',await page.locator('#film').evaluate(e=>e.error?.code||0));
+           console.log('Video ready',await page.locator('#film').evaluate(e=>e.readyState));
+           await page.locator('#start').click();
+           await page.waitForTimeout(2500);
+           console.log('After click message',await page.locator('#error').innerText());
+           console.log('Video paused',await page.locator('#film').evaluate(e=>e.paused));
+           await browser.close();
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          NODE
+          node /tmp/check/browser.cjs
