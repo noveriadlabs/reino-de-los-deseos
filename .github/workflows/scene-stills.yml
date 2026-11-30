@@ -1,0 +1,39 @@
+name: Preparar planos de Lua dorada
+on:
+  push:
+    paths:
+      - ".github/workflows/scene-stills.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  create-stills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: true
+      - name: Instalar FFmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+      - name: Preparar fotogramas originales sin Daniela
+        run: |
+          set -euo pipefail
+          test -s pelicula.mp4
+          ffmpeg -hide_banner -loglevel error -y -ss 55 -i pelicula.mp4 -frames:v 1 -vf scale=1280:-2 -q:v 4 lua-dorada-1.jpg
+          ffmpeg -hide_banner -loglevel error -y -ss 140 -i pelicula.mp4 -frames:v 1 -vf scale=1280:-2 -q:v 4 lua-dorada-2.jpg
+          ffmpeg -hide_banner -loglevel error -y -ss 270 -i pelicula.mp4 -frames:v 1 -vf scale=1280:-2 -q:v 4 lua-dorada-3.jpg
+          test -s lua-dorada-1.jpg
+          test -s lua-dorada-2.jpg
+          test -s lua-dorada-3.jpg
+      - name: Subir los planos para la película web
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add lua-dorada-1.jpg lua-dorada-2.jpg lua-dorada-3.jpg
+          if ! git diff --cached --quiet; then
+            git commit -m "Anadir planos originales de Lua dorada para cubrir labios"
+            git push origin HEAD:main
+          fi
