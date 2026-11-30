@@ -105,6 +105,16 @@ h1{font-size:clamp(29px,5.3vw,70px);line-height:1.04;color:#ffde7f;text-shadow:0
 #choices.magic-board.quiz .quizAnswer.wrong{animation:shake .32s}
 #endingCelebration{font-size:clamp(40px,6vw,85px);animation:twinkle 2s ease-in-out alternate infinite}
 @media(max-width:650px){#challenge{padding:12px;gap:10px}#lunaSpeech{width:100%;padding:8px 12px;font-size:14px}#choices.magic-board.quiz{min-height:220px}#choices.magic-board.quiz .quizAnswer{min-width:64px;min-height:67px}}
+
+#choices.magic-board.quiz .quizAnswer.lit{
+ background:#ffe9a5;
+ color:#211b31;
+ transform:scale(1.17);
+ border-color:#fff6ca;
+ box-shadow:0 0 36px #ffe5a4,0 0 70px #ffd87b88;
+}
+#choices.magic-board.quiz .quizAnswer.lit:disabled{opacity:1}
+#choices.magic-board.quiz .quizAnswer:disabled.correct{opacity:1}
 </style></head><body><main id="app"><section id="theater" aria-label="El Reino de los Deseos de Daniela">
 <video id="film" src="pelicula.mp4" preload="metadata" playsinline webkit-playsinline></video>
 <div id="stars" aria-hidden="true"></div><div id="movieCutaway" aria-hidden="true"><img id="cutScene" class="cutScene" src="lua-dorada-1.jpg" alt=""><div id="cutawayStars"></div></div><div id="magicFinale" aria-hidden="true"><div class="gift">🎁✨</div><div class="shower" id="giftShower"></div></div><header id="hud"><span class="subtitle"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="Lúa, la mariposa dorada" role="img"><defs><linearGradient id="wingGold" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#fff5b7"/><stop offset=".48" stop-color="#ffd657"/><stop offset="1" stop-color="#e8992e"/></linearGradient></defs><path d="M48 47 C17 2 -3 19 17 53 C-3 77 27 92 49 56" fill="url(#wingGold)" stroke="#fff0b1" stroke-width="2"/><path d="M52 47 C83 2 103 19 83 53 C103 77 73 92 51 56" fill="url(#wingGold)" stroke="#fff0b1" stroke-width="2"/><path d="M49 30 C51 25 49 17 44 13 M51 30 C49 25 51 17 56 13" fill="none" stroke="#ffe48a" stroke-width="2"/><path d="M50 29 Q47 55 50 73 Q53 55 50 29" fill="#69442a"/><circle cx="50" cy="30" r="4" fill="#6a4b29"/></svg> El Reino de los Deseos</span><span id="counter">✦ 0 / 6</span></header>
